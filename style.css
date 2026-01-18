@@ -1,5 +1,17 @@
+/* 1. THE SETTINGS (Variables)
+   Instead of typing colors over and over, we give them names. 
+   This makes it easy to change the "vibe" of the whole site in one place. */
+:root {
+    --brand-color: #4f46e5;
+    --brand-gradient: linear-gradient(135deg, #4f46e5, #7c3aed);
+    --text-dark: #1e293b;
+    --text-soft: #475569;
+    --bg-light: #f8fafc;
+    --white: #ffffff;
+}
+
 * {
-    box-sizing: border-box;
+    box-sizing: border-box; /* Makes padding easier to manage */
 }
 
 body {
@@ -15,7 +27,8 @@ body {
     color: #1e293b;
 }
 
-/* HEADER */
+/* 2. THE HEADER 
+   We want it to feel like it's floating on glass. */
 .header {
     position: sticky;
     top: 0;
@@ -29,12 +42,12 @@ body {
     z-index: 1000;
 }
 
-.brand {
-    font-size: 28px;
+.brand{
+    font-size:1.5rem;
     font-weight: 800;
-    background: linear-gradient(90deg, #2563eb, #7c3aed);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background: var(--brand-gradient);
+    -webkit-background-clip: text;/* used to apply background only to the text */
+    -webkit-text-fill-color: transparent;/* this is used to make transparent text */
 }
 
 .nav a {
@@ -43,35 +56,29 @@ body {
     border-radius: 20px;
     text-decoration: none;
     color: #475569;
-    transition: 0.3s;
+    transition: 0.3s; /* Makes the hover effect smooth */
 }
 
 .nav a:hover {
     background: linear-gradient(90deg, #dbeafe, #ede9fe);
-    color: #1d4ed8;
+    color: #1d4ed8
 }
 
-/* HERO */
+/* 3. THE HERO SECTION 
+   This is the "handshake" of your website. */
 .hero {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 100px 30px;
+    justify-content: space-around;
+    padding: 100px 10%;
     gap: 40px;
-    background: linear-gradient(
-        135deg,
-        #dbeafe,
-        #ede9fe,
-        #ecfdf5
-    );
 }
+.hero-left{
+    transform: translateX(-150px); /* used to shift hero text left */
 
+}
 .hero-left h1 {
     font-size: 42px;
-}
-
-.accent {
-    color: #3b82f6;
 }
 
 .hero-left p {
@@ -89,13 +96,17 @@ body {
     width: 300px;
     height: 300px;
     border-radius: 50%;
-    object-fit: cover;
+    object-fit: cover; /* used to prevent image distortion */
 }
 .hero-right img {
-    transform: translateX(-200px);
+    transform: translateX(25px); /* used to shift image slightly right */
 }
 
-/* BUTTONS */
+.hero-right img:hover {
+    border-radius: 50%; /* Smoothly turns into a circle when hovered */
+}
+
+/* 4. INTERACTIVE ELEMENTS (Buttons & Cards) */
 .btn {
     padding: 12px 26px;
     border-radius: 12px;
@@ -112,53 +123,20 @@ body {
     border: 2px solid #6366f1;
     color: #4f46e5;
 }
-
-/* SECTIONS */
-.section {
-    padding: 80px 30px;
-}
-
-.section h2 {
-    font-size: 30px;
-    background: linear-gradient(90deg, #2563eb, #7c3aed);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.soft-bg {
-    background: linear-gradient(120deg, #e0ecff, #f5edff);
-}
-
-/* CARDS */
 .cards {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.card {
     background: rgba(255,255,255,0.85);
     padding: 30px;
     border-radius: 18px;
     box-shadow:
         0 12px 30px rgba(59,130,246,0.15),
         0 4px 12px rgba(168,85,247,0.08);
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);/* used to blur the background behind the element */
     flex: 1;
     min-width: 260px;
 }
-
 .hover-card {
     transition: transform 0.3s, box-shadow 0.3s;
 }
-
-.hover-card:hover {
-    transform: translateY(-10px);
-    box-shadow:
-        0 20px 45px rgba(59,130,246,0.25),
-        0 8px 18px rgba(168,85,247,0.15);
-}
-
 .tag {
     display: inline-block;
     margin-top: 10px;
@@ -168,7 +146,7 @@ body {
     font-size: 14px;
 }
 
-.chips span {
+.chips {
     display: inline-block;
     margin: 6px 6px 0 0;
     padding: 6px 12px;
@@ -176,19 +154,33 @@ body {
     border-radius: 16px;
     font-size: 13px;
 }
+/* 5. Sections
+   Making sure each section is flexible. */
+.section {
+    padding: 80px 30px;/* used to space sections vertically */
+}
 
-/* ABOUT */
+.section h2 {
+    font-size: 30px;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    -webkit-background-clip: text;/* used to apply background only to the text */
+    -webkit-text-fill-color: transparent;/* used make transparent text */
+}
+
+.soft-bg {
+    background: linear-gradient(120deg, #e0ecff, #f5edff);
+}
+/*6. ABOUT */
 .about-card {
     background: linear-gradient(135deg, #ffffff, #f8fbff);
     padding: 40px;
     border-radius: 20px;
-    box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.08); /* used to give depth and highlight the card */
 }
-
-/* CONTACT */
+/*7. CONTACT */
 .contact-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* this is used to make responsive columns */
     gap: 15px;
 }
 
@@ -196,49 +188,12 @@ body {
     background: linear-gradient(135deg, #ffffff, #eef5ff);
     padding: 18px;
     border-radius: 16px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);   /* this is used to give floating effect */
 }
-
-/* FOOTER */
+/*8. FOOTER */
 .footer {
     text-align: center;
     padding: 25px;
     background: linear-gradient(90deg, #e0ecff, #f5edff);
     color: #475569;
-}
-
-/* MOBILE */
-.menu-icon {
-    display: none;
-}
-
-#menu-toggle {
-    display: none;
-}
-
-@media (max-width: 768px) {
-    .hero {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .menu-icon {
-        display: block;
-        font-size: 26px;
-    }
-
-    .nav {
-        display: none;
-        position: absolute;
-        top: 70px;
-        right: 0;
-        background: white;
-        width: 100%;
-        flex-direction: column;
-        padding: 20px;
-    }
-
-    #menu-toggle:checked + .menu-icon + .nav {
-        display: flex;
-    }
 }
